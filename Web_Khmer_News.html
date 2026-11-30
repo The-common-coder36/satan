@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHMER NEWS | ព័ត៌មានថ្មីៗ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Koulen&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary: #d71920;
+  --bg: #f3f4f6;
+  --card: #ffffff;
+  --text: #171717;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --font-body: "Kantumruy Pro", "Noto Sans Khmer", system-ui, sans-serif;
+  --font-display: "Koulen", "Kantumruy Pro", "Noto Sans Khmer", sans-serif;
+}
+body.dark {
+  --bg: #111827;
+  --card: #1f2937;
+  --text: #f9fafb;
+  --muted: #9ca3af;
+  --border: #374151;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: var(--font-body);
+  background:var(--bg);
+  color:var(--text);
+  transition:background .4s,color .4s;
+}
+button,input,select,textarea { font:inherit; }
+button { cursor:pointer; }
+.container { width:min(1200px,94%); margin:auto; }
+
+/* Header */
+header {
+  background:#151515;
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:50;
+  box-shadow:0 3px 12px #0002;
+  animation:dropIn .7s var(--ease) both;
+}
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  padding:17px 0;
+}
+.logo { font-family:var(--font-display); font-size:30px; letter-spacing:1px; }
+.logo span {
+  background:linear-gradient(90deg,#ef3038,#ff8a8f,#ef3038);
+  background-size:200% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:shimmer 3.5s linear infinite;
+}
+.header-actions { display:flex; gap:10px; }
+.btn {
+  position:relative;
+  overflow:hidden;
+  border:0;
+  padding:10px 15px;
+  border-radius:6px;
+  font-weight:600;
+  transition:transform .25s var(--ease),opacity .2s,box-shadow .25s;
+}
+.btn:hover { transform:translateY(-2px); box-shadow:0 6px 14px #0003; }
+.btn:active { transform:translateY(0) scale(.97); }
+.btn:focus-visible,.nav button:focus-visible,.read-btn:focus-visible,.close:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+.red { background:var(--primary); color:white; }
+.gray { background:#374151; color:white; }
+.ripple {
+  position:absolute;
+  border-radius:50%;
+  background:#fff6;
+  transform:scale(0);
+  animation:ripple .6s ease-out forwards;
+  pointer-events:none;
+}
+#themeIco { display:inline-block; }
+#themeIco.spin { animation:spin .6s var(--ease); }
+
+/* Nav */
+nav { background:var(--primary); }
+.nav { display:flex; gap:0; overflow-x:auto; }
+.nav button {
+  position:relative;
+  flex-shrink:0;
+  border:0;
+  background:transparent;
+  color:white;
+  padding:13px 17px;
+  font-weight:600;
+  transition:background .25s;
+}
+.nav button::after {
+  content:"";
+  position:absolute;
+  left:17px; right:17px; bottom:6px;
+  height:3px;
+  border-radius:2px;
+  background:#fff;
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .35s var(--ease);
+}
+.nav button:hover::after { transform:scaleX(.5); }
+.nav button.active::after { transform:scaleX(1); }
+.nav button:hover,.nav button.active { background:#a90e15; }
+
+/* Breaking ticker */
+.breaking {
+  background:var(--card);
+  margin:18px auto;
+  padding:12px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  border-radius:8px;
+  overflow:hidden;
+  animation:fadeUp .7s var(--ease) .2s both;
+}
+.breaking strong {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:var(--primary);
+  color:white;
+  padding:9px 13px;
+  border-radius:4px;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.breaking strong::before {
+  content:"";
+  width:8px; height:8px;
+  border-radius:50%;
+  background:#fff;
+  animation:pulse 1.4s ease-out infinite;
+}
+.ticker { flex:1; min-width:0; overflow:hidden; }
+.ticker p {
+  display:inline-block;
+  white-space:nowrap;
+  padding-left:100%;
+  animation:ticker 22s linear infinite;
+}
+.ticker:hover p { animation-play-state:paused; }
+
+/* Hero */
+.hero {
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:18px;
+  margin:20px auto;
+}
+.hero-main,.hero-side {
+  position:relative;
+  overflow:hidden;
+  border-radius:10px;
+  background:#222;
+  color:white;
+  animation:fadeUp .8s var(--ease) .3s both;
+}
+.hero-side:nth-child(2) { animation-delay:.5s; }
+.hero-main { min-height:360px; }
+.hero-side { min-height:170px; }
+.hero-side-wrap { display:grid; gap:18px; }
+.hero img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  position:absolute;
+  inset:0;
+  opacity:.78;
+  animation:kenburns 18s ease-in-out infinite alternate;
+  transition:opacity .4s;
+}
+.hero-main:hover img,.hero-side:hover img { opacity:.95; }
+.hero-content {
+  position:absolute;
+  bottom:0;
+  padding:25px;
+  width:100%;
+  background:linear-gradient(transparent,#000d);
+}
+.hero-content > * { animation:slideUp .7s var(--ease) both; }
+.hero-content > :nth-child(1) { animation-delay:.6s; }
+.hero-content > :nth-child(2) { animation-delay:.75s; }
+.hero-content > :nth-child(3) { animation-delay:.9s; }
+.tag {
+  display:inline-block;
+  background:var(--primary);
+  color:white;
+  padding:5px 10px;
+  border-radius:4px;
+  font-size:12px;
+  margin-bottom:10px;
+}
+.hero h2 { font-family:var(--font-display); font-weight:400; font-size:30px; line-height:1.5; letter-spacing:.3px; }
+.hero h3 { font-weight:700; line-height:1.6; }
+
+/* Search */
+.search-area { display:flex; gap:10px; margin:25px auto; animation:fadeUp .7s var(--ease) .4s both; }
+.search-area input {
+  flex:1;
+  min-width:0;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  background:var(--card);
+  color:var(--text);
+  transition:border-color .25s,box-shadow .25s,transform .25s var(--ease);
+}
+.search-area input:focus {
+  outline:none;
+  border-color:var(--primary);
+  box-shadow:0 0 0 4px #d7192026;
+  transform:translateY(-1px);
+}
+.section-title {
+  font-family:var(--font-display);
+  font-weight:400;
+  letter-spacing:.4px;
+  border-left:5px solid var(--primary);
+  padding-left:12px;
+  margin:25px 0 18px;
+  font-size:26px;
+  animation:slideRight .6s var(--ease) both;
+}
+
+/* Cards */
+.news-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  padding-bottom:30px;
+}
+.card {
+  background:var(--card);
+  border-radius:9px;
+  overflow:hidden;
+  box-shadow:0 3px 12px #0000000c;
+  opacity:0;
+  transition:transform .35s var(--ease),box-shadow .35s;
+}
+.card.in { opacity:1; animation:rise .7s var(--ease) var(--d,0ms) backwards; }
+.card:hover { transform:translateY(-6px); box-shadow:0 12px 28px #0002; }
+.card .thumb { overflow:hidden; height:190px; background:#ddd; }
+.card img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .7s var(--ease);
+}
+.card:hover img { transform:scale(1.08); }
+.card-body { padding:16px; }
+.card h3 { font-size:18px; line-height:1.6; margin:8px 0; font-weight:700; }
+.card p { color:var(--muted); font-size:14px; line-height:1.8; }
+.meta { color:var(--muted); font-size:12px; margin:10px 0; }
+.read-btn {
+  border:0;
+  background:transparent;
+  color:var(--primary);
+  font-weight:600;
+  padding-top:12px;
+}
+.read-btn i { display:inline-block; font-style:normal; transition:transform .3s var(--ease); }
+.read-btn:hover i { transform:translateX(6px); }
+
+/* Admin */
+.admin-panel {
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:20px;
+  border-radius:10px;
+  margin:25px auto;
+  display:none;
+}
+.admin-panel.show { display:block; animation:slideDown .5s var(--ease); }
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+.field { display:flex; flex-direction:column; gap:6px; }
+.field.full { grid-column:1/-1; }
+.field label { font-weight:600; font-size:14px; }
+.field input,.field select,.field textarea {
+  width:100%;
+  padding:11px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  background:var(--bg);
+  color:var(--text);
+  transition:border-color .25s,box-shadow .25s;
+}
+.field input:focus,.field select:focus,.field textarea:focus {
+  outline:none;
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px #d7192026;
+}
+.field textarea { min-height:120px; resize:vertical; }
+.admin-actions { display:flex; gap:10px; margin-top:15px; flex-wrap:wrap; }
+.manage-row { animation:slideRight .45s var(--ease) both; }
+
+/* Modal */
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#000b;
+  padding:20px;
+  overflow:auto;
+  align-items:center;
+  justify-content:center;
+}
+.modal.show { display:flex; animation:fade .25s; backdrop-filter:blur(4px); }
+.modal-box {
+  background:var(--card);
+  width:min(750px,100%);
+  max-height:90vh;
+  overflow:auto;
+  border-radius:12px;
+  padding:22px;
+}
+.modal.show .modal-box { animation:pop .4s cubic-bezier(.2,1.2,.4,1); }
+.modal-box img { width:100%; max-height:350px; object-fit:cover; border-radius:8px; margin:15px 0; }
+.modal-box h2 { line-height:1.6; font-family:var(--font-display); font-weight:400; font-size:28px; }
+.modal-box p { line-height:1.9; white-space:pre-wrap; }
+.modal-head { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.close {
+  border:0;
+  background:var(--primary);
+  color:white;
+  border-radius:50%;
+  width:35px;
+  height:35px;
+  font-size:20px;
+  transition:transform .35s var(--ease);
+}
+.close:hover { transform:rotate(90deg) scale(1.1); }
+
+/* Stats */
+.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; margin:20px 0; }
+.stat {
+  background:var(--card);
+  padding:17px;
+  border-radius:8px;
+  border-bottom:3px solid var(--primary);
+  transition:transform .3s var(--ease),box-shadow .3s;
+  animation:fadeUp .7s var(--ease) both;
+}
+.stats .stat:nth-child(1) { animation-delay:.45s; }
+.stats .stat:nth-child(2) { animation-delay:.55s; }
+.stats .stat:nth-child(3) { animation-delay:.65s; }
+.stat:hover { transform:translateY(-4px); box-shadow:0 8px 20px #0001; }
+.stat strong { font-size:26px; display:block; margin-top:8px; font-variant-numeric:tabular-nums; }
+
+footer {
+  background:#151515;
+  color:white;
+  text-align:center;
+  padding:30px 15px;
+  margin-top:30px;
+  line-height:2;
+}
+footer h2 { font-family:var(--font-display); font-weight:400; letter-spacing:1px; }
+.empty { grid-column:1/-1; text-align:center; padding:50px; color:var(--muted); animation:fadeUp .5s var(--ease); }
+.toast {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  z-index:200;
+  background:#16834b;
+  color:white;
+  padding:13px 20px;
+  border-radius:7px;
+  opacity:0;
+  transform:translateY(30px) scale(.95);
+  transition:opacity .3s,transform .45s cubic-bezier(.2,1.3,.4,1);
+  pointer-events:none;
+}
+.toast.show { opacity:1; transform:translateY(0) scale(1); }
+
+@keyframes fade { from {opacity:0} to {opacity:1} }
+@keyframes fadeUp { from {opacity:0;transform:translateY(18px)} to {opacity:1;transform:translateY(0)} }
+@keyframes rise { from {opacity:0;transform:translateY(32px) scale(.97)} to {opacity:1;transform:none} }
+@keyframes slideUp { from {opacity:0;transform:translateY(24px)} to {opacity:1;transform:none} }
+@keyframes slideRight { from {opacity:0;transform:translateX(-20px)} to {opacity:1;transform:none} }
+@keyframes slideDown { from {opacity:0;transform:translateY(-16px)} to {opacity:1;transform:none} }
+@keyframes dropIn { from {transform:translateY(-100%)} to {transform:none} }
+@keyframes pop { from {opacity:0;transform:scale(.9) translateY(20px)} to {opacity:1;transform:none} }
+@keyframes shimmer { to {background-position:-200% 0} }
+@keyframes ticker { from {transform:translateX(0)} to {transform:translateX(-100%)} }
+@keyframes pulse { 0% {box-shadow:0 0 0 0 #fff9} 100% {box-shadow:0 0 0 10px #fff0} }
+@keyframes kenburns { from {transform:scale(1)} to {transform:scale(1.12) translate(-1.5%,-1%)} }
+@keyframes ripple { to {transform:scale(2.6);opacity:0} }
+@keyframes spin { from {transform:rotate(-180deg) scale(.4)} to {transform:none} }
+
+@media(max-width:800px) {
+  .hero { grid-template-columns:1fr; }
+  .hero-main { min-height:300px; }
+  .hero-side-wrap { grid-template-columns:1fr 1fr; }
+  .news-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:550px) {
+  .logo { font-size:22px; }
+  .topbar { flex-wrap:wrap; }
+  .header-actions { width:100%; }
+  .header-actions button { flex:1; }
+  .news-grid { grid-template-columns:1fr; }
+  .form-grid { grid-template-columns:1fr; }
+  .field.full { grid-column:auto; }
+  .stats { grid-template-columns:1fr; }
+  .hero h2 { font-size:23px; }
+  .search-area { flex-wrap:wrap; }
+  .search-area input { flex-basis:100%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-delay:0s!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+  .ticker p,.logo span,.hero img,.breaking strong::before { animation:none!important; }
+  .ticker p { padding-left:0; text-overflow:ellipsis; overflow:hidden; }
+  .card { opacity:1; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container topbar">
+    <div class="logo">KHMER <span>NEWS</span></div>
+    <div class="header-actions">
+      <button class="btn gray" onclick="toggleTheme()"><span id="themeIco">🌙</span> Theme</button>
+      <button class="btn red" onclick="toggleAdmin()">⚙ Admin</button>
+    </div>
+  </div>
+  <nav>
+    <div class="container nav" id="nav">
+      <button class="active" data-category="All">ទាំងអស់</button>
+      <button data-category="ជាតិ">ព័ត៌មានជាតិ</button>
+      <button data-category="អន្តរជាតិ">អន្តរជាតិ</button>
+      <button data-category="នយោបាយ">នយោបាយ</button>
+      <button data-category="សេដ្ឋកិច្ច">សេដ្ឋកិច្ច</button>
+      <button data-category="បច្ចេកវិទ្យា">បច្ចេកវិទ្យា</button>
+      <button data-category="កីឡា">កីឡា</button>
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+
+  <div class="breaking">
+    <strong>BREAKING NEWS</strong>
+    <div class="ticker"><p id="breakingText">សូមស្វាគមន៍មកកាន់ KHMER NEWS — ប្រភពព័ត៌មានថ្មីៗ</p></div>
+  </div>
+
+  <section class="hero" id="hero">
+    <div class="hero-main" id="heroMain"></div>
+    <div class="hero-side-wrap" id="heroSide"></div>
+  </section>
+
+  <div class="stats">
+    <div class="stat">ព័ត៌មានសរុប<strong id="totalCount">0</strong></div>
+    <div class="stat">ប្រភេទព័ត៌មាន<strong id="categoryCount">0</strong></div>
+    <div class="stat">ព័ត៌មានថ្ងៃនេះ<strong id="todayCount">0</strong></div>
+  </div>
+
+  <div class="search-area">
+    <input type="search" id="searchInput" placeholder="🔍 ស្វែងរកព័ត៌មាន...">
+    <select id="sortSelect" class="field" style="max-width:180px;padding:10px;border-radius:7px;background:var(--card);color:var(--text);border:1px solid var(--border)">
+      <option value="newest">ថ្មីបំផុត</option>
+      <option value="oldest">ចាស់បំផុត</option>
+      <option value="az">តាមអក្សរ A-Z</option>
+    </select>
+  </div>
+
+  <section id="adminPanel" class="admin-panel">
+    <div class="modal-head">
+      <h2>⚙ Admin Dashboard</h2>
+      <span id="formMode">Add News</span>
+    </div>
+    <div class="stats">
+      <div class="stat">ព័ត៌មានសរុប<strong id="adminCount">0</strong></div>
+      <div class="stat">ស្ថានភាព<strong>Active</strong></div>
+      <div class="stat">Storage<strong>Browser</strong></div>
+    </div>
+
+    <h3 class="section-title">បន្ថែម / កែប្រែព័ត៌មាន</h3>
+    <form id="newsForm">
+      <div class="form-grid">
+        <div class="field">
+          <label>ចំណងជើងព័ត៌មាន *</label>
+          <input id="title" required maxlength="180" placeholder="បញ្ចូលចំណងជើង">
+        </div>
+        <div class="field">
+          <label>ប្រភេទព័ត៌មាន *</label>
+          <select id="category" required>
+            <option value="ជាតិ">ព័ត៌មានជាតិ</option>
+            <option value="អន្តរជាតិ">អន្តរជាតិ</option>
+            <option value="នយោបាយ">នយោបាយ</option>
+            <option value="សេដ្ឋកិច្ច">សេដ្ឋកិច្ច</option>
+            <option value="បច្ចេកវិទ្យា">បច្ចេកវិទ្យា</option>
+            <option value="កីឡា">កីឡា</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>ឈ្មោះអ្នកសរសេរ</label>
+          <input id="author" maxlength="80" placeholder="ឈ្មោះអ្នកសរសេរ">
+        </div>
+        <div class="field">
+          <label>រូបភាព (Image URL)</label>
+          <input id="image" type="url" placeholder="https://example.com/image.jpg">
+        </div>
+        <div class="field full">
+          <label>ឬ Upload រូបភាព</label>
+          <input id="imageFile" type="file" accept="image/*">
+        </div>
+        <div class="field full">
+          <label>សេចក្ដីសង្ខេប</label>
+          <textarea id="summary" maxlength="500" placeholder="សង្ខេបព័ត៌មាន..."></textarea>
+        </div>
+        <div class="field full">
+          <label>ខ្លឹមសារព័ត៌មាន *</label>
+          <textarea id="content" required placeholder="សរសេរខ្លឹមសារព័ត៌មានទាំងមូល..."></textarea>
+        </div>
+      </div>
+      <div class="admin-actions">
+        <button class="btn red" type="submit" id="saveBtn">+ Publish News</button>
+        <button class="btn gray" type="button" onclick="resetForm()">Clear</button>
+        <button class="btn gray" type="button" onclick="exportNews()">Export JSON</button>
+        <button class="btn gray" type="button" onclick="document.getElementById('importFile').click()">Import JSON</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+      </div>
+    </form>
+    <h3 class="section-title">គ្រប់គ្រងព័ត៌មាន</h3>
+    <div id="manageList"></div>
+  </section>
+
+  <h2 class="section-title" id="listTitle">ព័ត៌មានថ្មីៗ</h2>
+  <section class="news-grid" id="newsGrid"></section>
+</main>
+
+<footer>
+  <h2>KHMER NEWS</h2>
+  <p>ព័ត៌មានថ្មីៗ ពិតប្រាកដ និងទាន់ហេតុការណ៍</p>
+  <p>© 2026 KHMER NEWS. All Rights Reserved.</p>
+</footer>
+
+<div class="modal" id="detailModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>ព័ត៌មានលម្អិត</h3>
+      <button class="close" onclick="closeModal()" aria-label="Close">×</button>
+    </div>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "khmerNewsDataV1";
+
+const defaultNews = [
+  {
+    id:1,
+    title:"សូមស្វាគមន៍មកកាន់ KHMER NEWS",
+    category:"ជាតិ",
+    author:"Admin",
+    image:"https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1000",
+    summary:"នេះជាព័ត៌មានគំរូ សម្រាប់សាកល្បងគេហទំព័ររបស់អ្នក។",
+    content:"សូមស្វាគមន៍មកកាន់ KHMER NEWS។ នេះគឺជាអត្ថបទគំរូ។ អ្នកអាចប្រើ Admin Dashboard ដើម្បីបន្ថែម កែប្រែ និងលុបព័ត៌មានរបស់អ្នក។",
+    date:new Date().toISOString()
+  },
+  {
+    id:2,
+    title:"បច្ចេកវិទ្យាថ្មីៗ និងការអភិវឌ្ឍន៍ឌីជីថល",
+    category:"បច្ចេកវិទ្យា",
+    author:"Editor",
+    image:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1000",
+    summary:"បច្ចេកវិទ្យាកំពុងផ្លាស់ប្ដូររបៀបរស់នៅ និងការងាររបស់មនុស្ស។",
+    content:"អត្ថបទគំរូអំពីបច្ចេកវិទ្យា។ សូមកែប្រែខ្លឹមសារនេះទៅជាព័ត៌មានដែលបានផ្ទៀងផ្ទាត់។",
+    date:new Date(Date.now()-3600000).toISOString()
+  },
+  {
+    id:3,
+    title:"ព័ត៌មានកីឡា និងការប្រកួតប្រជែង",
+    category:"កីឡា",
+    author:"Sports Desk",
+    image:"https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=1000",
+    summary:"ព័ត៌មានកីឡាចុងក្រោយ និងលទ្ធផលការប្រកួត។",
+    content:"អត្ថបទគំរូអំពីកីឡា។",
+    date:new Date(Date.now()-7200000).toISOString()
+  }
+];
+
+let news = loadNews();
+let editingId = null;
+let selectedCategory = "All";
+let uploadedImage = "";
+
+function loadNews() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === null) return defaultNews;
+    const parsed = JSON.parse(saved);
+    return Array.isArray(parsed) ? parsed : defaultNews;
+  } catch (error) {
+    console.error("Cannot load news:", error);
+    return defaultNews;
+  }
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(news));
+    return true;
+  } catch (error) {
+    alert("មិនអាចរក្សាទុកបានទេ។ រូបភាពអាចធំពេក ឬ Storage ពេញ។ សូមប្រើរូបភាព URL ជំនួស។");
+    return false;
+  }
+}
+
+function safeText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[char]);
+}
+
+function safeImage(url) {
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") return parsed.href;
+  } catch (e) {}
+  return "https://placehold.co/800x450?text=KHMER+NEWS";
+}
+
+function formatDate(date) {
+  const d = new Date(date);
+  if (isNaN(d)) return "មិនស្គាល់ថ្ងៃ";
+  return d.toLocaleDateString("km-KH", { year:"numeric",month:"long",day:"numeric" });
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(showToast.t);
+  showToast.t = setTimeout(() => toast.classList.remove("show"),2500);
+}
+
+/* ---------- Animation helpers ---------- */
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Count-up for stat numbers
+function countTo(id, to) {
+  const el = document.getElementById(id);
+  const from = Number(el.dataset.v || 0);
+  el.dataset.v = to;
+  if (reduceMotion || from === to) { el.textContent = to; return; }
+  const start = performance.now(), dur = 800;
+  (function step(now) {
+    const p = Math.min((now - start) / dur, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(from + (to - from) * eased);
+    if (p < 1) requestAnimationFrame(step);
+  })(start);
+}
+
+// Reveal cards as they scroll into view
+const io = "IntersectionObserver" in window
+  ? new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold:.12 })
+  : null;
+
+function observeCards() {
+  document.querySelectorAll(".card:not(.in)").forEach((card,i) => {
+    card.style.setProperty("--d", (i % 3) * 110 + "ms");
+    io ? io.observe(card) : card.classList.add("in");
+  });
+}
+
+// Ripple on buttons
+document.addEventListener("click", e => {
+  const b = e.target.closest(".btn");
+  if (!b) return;
+  const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height);
+  const dot = document.createElement("span");
+  dot.className = "ripple";
+  dot.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s/2}px;top:${e.clientY - r.top - s/2}px`;
+  b.appendChild(dot);
+  setTimeout(() => dot.remove(), 600);
+});
+
+let lastHeroKey = "";
+
+function render() {
+  const keyword = document.getElementById("searchInput").value.toLowerCase().trim();
+  const sort = document.getElementById("sortSelect").value;
+
+  let filtered = news.filter(item => {
+    const text = [item.title,item.summary,item.content,item.category,item.author]
+      .join(" ").toLowerCase();
+    return text.includes(keyword) &&
+      (selectedCategory === "All" || item.category === selectedCategory);
+  });
+
+  if (sort === "newest") filtered.sort((a,b)=>new Date(b.date)-new Date(a.date));
+  if (sort === "oldest") filtered.sort((a,b)=>new Date(a.date)-new Date(b.date));
+  if (sort === "az") filtered.sort((a,b)=>a.title.localeCompare(b.title));
+
+  countTo("totalCount", news.length);
+  countTo("categoryCount", new Set(news.map(n=>n.category)).size);
+  countTo("todayCount", news.filter(n=>new Date(n.date).toDateString()===new Date().toDateString()).length);
+  countTo("adminCount", news.length);
+
+  const heroNews = [...news].sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const main = heroNews[0];
+  const side = heroNews.slice(1,3);
+
+  document.getElementById("hero").style.display = news.length ? "grid" : "none";
+
+  // Only rebuild the hero when it changes, so its animation doesn't replay on every keystroke
+  const heroKey = JSON.stringify([main, side]);
+  if (heroKey !== lastHeroKey) {
+    lastHeroKey = heroKey;
+    if (main) {
+      document.getElementById("heroMain").innerHTML = `
+        <img src="${safeImage(main.image)}" alt="" onerror="this.src='https://placehold.co/800x450?text=News'">
+        <div class="hero-content">
+          <span class="tag">${safeText(main.category)}</span>
+          <h2>${safeText(main.title)}</h2>
+          <button class="read-btn" style="color:white" onclick="viewNews(${Number(main.id)})">អានបន្ថែម <i>→</i></button>
+        </div>`;
+      document.getElementById("breakingText").textContent = main.title;
+    }
+    document.getElementById("heroSide").innerHTML = side.map(item=>`
+      <div class="hero-side">
+        <img src="${safeImage(item.image)}" alt="" onerror="this.src='https://placehold.co/800x450?text=News'">
+        <div class="hero-content">
+          <span class="tag">${safeText(item.category)}</span>
+          <h3>${safeText(item.title)}</h3>
+          <button class="read-btn" style="color:white" onclick="viewNews(${Number(item.id)})">អានបន្ថែម <i>→</i></button>
+        </div>
+      </div>`).join("");
+  }
+
+  document.getElementById("newsGrid").innerHTML = filtered.length
+    ? filtered.map(item=>`
+      <article class="card">
+        <div class="thumb">
+          <img src="${safeImage(item.image)}" alt="${safeText(item.title)}"
+            onerror="this.src='https://placehold.co/800x450?text=News'">
+        </div>
+        <div class="card-body">
+          <span class="tag">${safeText(item.category)}</span>
+          <h3>${safeText(item.title)}</h3>
+          <p>${safeText(item.summary)}</p>
+          <div class="meta">✍ ${safeText(item.author || "Admin")} · ${formatDate(item.date)}</div>
+          <button class="read-btn" onclick="viewNews(${Number(item.id)})">អានព័ត៌មានបន្ថែម <i>→</i></button>
+        </div>
+      </article>`).join("")
+    : `<div class="empty">មិនមានព័ត៌មានដែលអ្នកកំពុងស្វែងរកទេ។</div>`;
+
+  observeCards();
+  renderManageList();
+}
+
+function renderManageList() {
+  document.getElementById("manageList").innerHTML = news.length
+    ? news.map((item,i)=>`
+      <div class="manage-row" style="animation-delay:${Math.min(i,10)*50}ms;padding:12px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div><b>${safeText(item.title)}</b><div class="meta">${safeText(item.category)} · ${formatDate(item.date)}</div></div>
+        <div style="display:flex;gap:7px">
+          <button class="btn gray" onclick="editNews(${Number(item.id)})">Edit</button>
+          <button class="btn red" onclick="deleteNews(${Number(item.id)})">Delete</button>
+        </div>
+      </div>`).join("")
+    : "<p>មិនទាន់មានព័ត៌មានទេ។</p>";
+}
+
+function viewNews(id) {
+  const item = news.find(n=>n.id===id);
+  if(!item) return;
+  document.getElementById("detailContent").innerHTML = `
+    <span class="tag">${safeText(item.category)}</span>
+    <h2>${safeText(item.title)}</h2>
+    <div class="meta">✍ ${safeText(item.author || "Admin")} · ${formatDate(item.date)}</div>
+    <img src="${safeImage(item.image)}" alt="" onerror="this.src='https://placehold.co/800x450?text=News'">
+    <h3>សេចក្ដីសង្ខេប</h3>
+    <p>${safeText(item.summary)}</p>
+    <h3 style="margin-top:15px">ខ្លឹមសារព័ត៌មាន</h3>
+    <p>${safeText(item.content)}</p>`;
+  document.getElementById("detailModal").classList.add("show");
+}
+
+function closeModal() {
+  document.getElementById("detailModal").classList.remove("show");
+}
+
+function toggleAdmin() {
+  const panel = document.getElementById("adminPanel");
+  panel.classList.toggle("show");
+  if (panel.classList.contains("show")) panel.scrollIntoView({behavior:"smooth"});
+}
+
+function setThemeIcon() {
+  const ico = document.getElementById("themeIco");
+  ico.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+  ico.classList.remove("spin");
+  void ico.offsetWidth;
+  ico.classList.add("spin");
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+  setThemeIcon();
+  try {
+    localStorage.setItem("khmerNewsTheme",
+      document.body.classList.contains("dark") ? "dark" : "light");
+  } catch (e) {}
+}
+
+function resetForm() {
+  document.getElementById("newsForm").reset();
+  editingId = null;
+  uploadedImage = "";
+  document.getElementById("formMode").textContent = "Add News";
+  document.getElementById("saveBtn").textContent = "+ Publish News";
+}
+
+function editNews(id) {
+  const item = news.find(n=>n.id===id);
+  if(!item) return;
+  editingId = id;
+  document.getElementById("title").value = item.title;
+  document.getElementById("category").value = item.category;
+  document.getElementById("author").value = item.author || "";
+  document.getElementById("image").value = item.image || "";
+  document.getElementById("summary").value = item.summary || "";
+  document.getElementById("content").value = item.content || "";
+  uploadedImage = "";
+  document.getElementById("formMode").textContent = "Edit News";
+  document.getElementById("saveBtn").textContent = "Save Changes";
+  document.getElementById("adminPanel").scrollIntoView({behavior:"smooth"});
+}
+
+function deleteNews(id) {
+  if(!confirm("តើអ្នកពិតជាចង់លុបព័ត៌មាននេះមែនទេ?")) return;
+  news = news.filter(n=>n.id!==id);
+  if(saveData()) {
+    render();
+    showToast("បានលុបព័ត៌មានដោយជោគជ័យ!");
+    if(editingId===id) resetForm();
+  }
+}
+
+document.getElementById("imageFile").addEventListener("change", function(e) {
+  const file = e.target.files[0];
+  if(!file) return;
+  if(!file.type.startsWith("image/")) {
+    alert("សូមជ្រើសរើសឯកសាររូបភាព!");
+    this.value="";
+    return;
+  }
+  if(file.size > 700 * 1024) {
+    alert("រូបភាពធំពេក។ សូមប្រើរូបភាពក្រោម 700KB ដើម្បីជៀសវាង Storage ពេញ។");
+    this.value="";
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => { uploadedImage = reader.result; };
+  reader.onerror = () => alert("មិនអាចអានរូបភាពនេះបានទេ។");
+  reader.readAsDataURL(file);
+});
+
+document.getElementById("newsForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const title = document.getElementById("title").value.trim();
+  const category = document.getElementById("category").value;
+  const author = document.getElementById("author").value.trim() || "Admin";
+  const imageUrl = document.getElementById("image").value.trim();
+  const summary = document.getElementById("summary").value.trim();
+  const content = document.getElementById("content").value.trim();
+
+  if(!title || !content) {
+    alert("សូមបំពេញចំណងជើង និងខ្លឹមសារព័ត៌មាន!");
+    return;
+  }
+
+  const existing = news.find(n=>n.id===editingId);
+  const item = {
+    id: editingId ?? Date.now(),
+    title,category,author,
+    image: uploadedImage || imageUrl || existing?.image ||
+      "https://placehold.co/800x450?text=KHMER+NEWS",
+    summary,content,
+    date: existing?.date || new Date().toISOString()
+  };
+
+  const oldNews = [...news];
+  const wasNew = editingId === null;
+  if(!wasNew) {
+    news = news.map(n=>n.id===editingId ? item : n);
+  } else {
+    news.unshift(item);
+  }
+
+  if(saveData()) {
+    resetForm();
+    render();
+    showToast(wasNew ? "បានផ្សព្វផ្សាយព័ត៌មាន!" : "បានកែប្រែព័ត៌មាន!");
+  } else {
+    news = oldNews;
+  }
+});
+
+function exportNews() {
+  const blob = new Blob([JSON.stringify(news,null,2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "khmer-news-backup.json";
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("បាន Export ព័ត៌មាន!");
+}
+
+document.getElementById("importFile").addEventListener("change", async function() {
+  const file = this.files[0];
+  if(!file) return;
+  try {
+    const imported = JSON.parse(await file.text());
+    if(!Array.isArray(imported) || imported.some(n=>
+      !n || typeof n.title!=="string" || typeof n.content!=="string" ||
+      typeof n.category!=="string"
+    )) throw new Error("Invalid news format");
+
+    if(!confirm("តើអ្នកចង់ Import និងជំនួសព័ត៌មានបច្ចុប្បន្នទាំងអស់មែនទេ?")) return;
+
+    const old = news;
+    news = imported.map((n,i)=>({
+      id:Number.isFinite(Number(n.id)) ? Number(n.id) : Date.now()+i,
+      title:n.title,
+      category:n.category,
+      author:String(n.author || "Admin"),
+      image:safeImage(n.image || ""),
+      summary:String(n.summary || ""),
+      content:n.content,
+      date:n.date || new Date().toISOString()
+    }));
+    if(saveData()) {
+      render();
+      showToast("Import បានជោគជ័យ!");
+    } else news = old;
+  } catch(error) {
+    alert("ឯកសារ JSON មិនត្រឹមត្រូវទេ!");
+  } finally {
+    this.value="";
+  }
+});
+
+document.getElementById("searchInput").addEventListener("input", render);
+document.getElementById("sortSelect").addEventListener("change", render);
+
+document.getElementById("nav").addEventListener("click", function(e) {
+  const button = e.target.closest("button[data-category]");
+  if(!button) return;
+  selectedCategory = button.dataset.category;
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  const title = document.getElementById("listTitle");
+  title.textContent = selectedCategory==="All" ? "ព័ត៌មានថ្មីៗ" : "ព័ត៌មាន " + selectedCategory;
+  title.style.animation = "none";
+  void title.offsetWidth;
+  title.style.animation = "";
+  render();
+});
+
+document.addEventListener("keydown", e=>{
+  if(e.key==="Escape") closeModal();
+});
+
+try {
+  if(localStorage.getItem("khmerNewsTheme")==="dark") {
+    document.body.classList.add("dark");
+    document.getElementById("themeIco").textContent = "☀️";
+  }
+} catch (e) {}
+
+render();
+</script>
+
+</body>
+</html>
